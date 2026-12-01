@@ -39,7 +39,7 @@ The existing GitHub Actions workflow deploys the static repository on pushes to 
 
 ## Image attribution
 
-`images/urban-gs-2026.png` is Figure 1 rendered from the authors' [CVPR 2026 open-access paper](https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Urban-GS_A_Unified_3D_Gaussian_Splatting_Framework_for_Compact_and_CVPR_2026_paper.pdf). Existing publication figures remain associated with their original papers.
+`images/urban-gs-2026.png` is the aerial and street-level illustration supplied by Yuze Wang for Urban-GS. Existing publication figures remain associated with their original papers.
 
 `images/gsbrief-2026.png` and `images/visual-camera-localization-2026.png` were supplied by Yuze Wang for the GSBrief and TIP papers, respectively. Both files are preserved as supplied.
 
