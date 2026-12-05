@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Explore 3D landmarks reconstructed from unconstrained photo collections.">
+  <meta property="og:title" content="Landmark Park">
+  <meta property="og:description" content="A demo of a landmark gallery reconstructed using our proposed methods.">
+  <link rel="icon" href="data:,">
+  <title>Landmark Park</title>
+  <link rel="stylesheet" href="./park.css?v=12">
+  <link rel="stylesheet" href="./atlas-tags.css">
+  <link rel="stylesheet" href="./trevi-studio.css?v=12">
+  <link rel="stylesheet" href="./trevi-tags.css">
+  <link rel="stylesheet" href="./showcase.css?v=21">
+</head>
+<body data-ready="false" data-view="overview">
+  <header class="mast"><div class="mast-inner">
+    <div class="brand">
+      <h1 data-en="Trevi Fountain">Landmark Park</h1>
+      <span class="demo-state">Demo</span>
+      <span class="park-intro">A 3D landmark gallery featuring methods from our IEEE VR papers.</span>
+      <span class="studio-location">Rome, Italy</span>
+    </div>
+  </div></header>
+  <main class="workspace">
+    <figure class="stage">
+      <div id="viewport">
+        <canvas id="scene" tabindex="0" aria-describedby="keyboardHint" data-en-aria="Trevi Fountain in 3D. Drag to orbit, Shift-drag to pan, and scroll to zoom." aria-label="Landmark Park in 3D. Drag to orbit, Shift-drag to pan, and scroll to zoom."></canvas>
+        <div id="pins" aria-label="Landmarks in the park">
+          <button type="button" class="pin" id="startTrevi" data-pin="trevi" aria-label="Start here: visit Trevi Fountain" hidden>
+            <span class="pin-caption"><small>Start here</small><strong>Trevi Fountain</strong></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div id="atlasTags" hidden></div>
+        <button id="treviBack" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          <span>Back to Landmark Park</span>
+        </button>
+        <div class="tools">
+          <button id="pinToggle" type="button" aria-pressed="true" disabled>Landmark names</button>
+          <button id="lock" type="button" aria-pressed="false" disabled>Lock view</button>
+        </div>
+        <div class="scene-caption"><strong id="sceneTitle"></strong><span id="sceneCity"></span></div>
+        <div id="load" role="status"><i class="loader" aria-hidden="true"></i><span id="loadText">Loading scene…</span><button id="retry" type="button" hidden>Try again</button></div>
+      </div>
+      <figcaption>
+        <span id="overviewHint"><svg class="hint-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>Choose a pin or photo to visit.</span>
+        <span class="gesture-hint"><svg class="hint-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2"/><path d="m17 4 3 1-1 3"/></svg><span id="gesture">Drag to orbit · Shift-drag to pan · Scroll to zoom</span></span>
+        <span id="keyboardHint"><span>Click the view or press Tab to focus.</span> <span><kbd>W</kbd>/<kbd>S</kbd> forward/back</span> <span><kbd>A</kbd>/<kbd>D</kbd> left/right</span> <span><kbd>Q</kbd> up</span> <span><kbd>E</kbd> down</span></span>
+      </figcaption>
+    </figure>
+    <aside>
+      <section id="lighting" hidden aria-labelledby="lighting-title">
+        <div class="light-head"><h2 id="lighting-title"><svg class="section-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Lighting mix</h2></div>
+        <p class="help" id="mix-help"><strong>Drag the dot to blend.</strong> Pick a photo for its light.</p>
+        <div class="mix-layout">
+          <div id="mixer" role="group" tabindex="0" aria-describedby="mix-help" aria-label="Blend four lights. Use arrow keys to mix or keys 1–4 to select a photo.">
+            <i class="axis axis-h" aria-hidden="true"></i><i class="axis axis-v" aria-hidden="true"></i>
+            <span class="letter a" aria-hidden="true">A</span><span class="letter b" aria-hidden="true">B</span><span class="letter c" aria-hidden="true">C</span><span class="letter d" aria-hidden="true">D</span>
+            <i id="cursor" aria-hidden="true"></i>
+          </div>
+          <div id="weights" aria-label="Lighting references and weights"></div>
+        </div>
+        <details id="library">
+          <summary>Change photos</summary>
+          <p class="help">Choose a slot, then a photo.</p>
+          <div id="slots" role="group" aria-label="Choose a lighting slot"></div>
+          <div id="candidates" role="group" aria-label="Available photos"></div>
+        </details>
+      </section>
+      <section id="atlasPanel" hidden aria-labelledby="segmentation-title">
+        <div class="atlas-head"><h2 id="segmentation-title"><svg class="section-icon parts-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H4v4m12-4h4v4M8 21H4v-4m12 4h4v-4m-8-9-4 2.5v4L12 16l4-2.5v-4Z"/></svg>Open Vocabulary Segmentation</h2><button type="button" id="atlasAll" aria-pressed="false">All</button></div>
+        <p class="help" id="parts-help">Pick a part to highlight it and read its story.</p>
+        <div id="atlasParts" role="group" aria-label="Select a fountain part" aria-describedby="parts-help"></div>
+      </section>
+      <nav aria-label="Landmarks">
+        <h2 class="park-nav-title"><svg class="section-icon map-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15"/></svg>Explore the park</h2>
+        <div class="gallery-nav">
+          <div class="gallery-paging">
+            <button id="galleryPrev" type="button" aria-label="Previous landmarks" aria-controls="destinations"></button>
+            <button id="galleryNext" type="button" aria-label="Next landmarks" aria-controls="destinations"></button>
+          </div>
+        </div>
+        <div id="destinations"></div>
+      </nav>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </aside>
+  </main>
+  <section class="research" aria-label="About the reconstruction">
+    <div class="research-intro" id="parkAbout">
+      <h2 id="research-title">About Landmark Park</h2>
+      <p>This demo builds on a series of papers we published at IEEE VR on reconstructing and exploring landmarks from unconstrained web photo collections.</p>
+    </div>
+    <div class="research-intro" id="sourceGallery" hidden>
+      <ul id="sourcePhotos" tabindex="0" aria-label="Source photographs"></ul>
+      <p>We reconstructed this landmark from <a href="https://www.cs.ubc.ca/~kmyi/imw2020/data.html">Photo Tourism</a> images taken in different light, often with people in the frame.</p>
+    </div>
+    <div class="research-details">
+      <dl class="research-methods">
+        <div>
+          <dt><svg class="method-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Zm-8 4.5 8 4.5 8-4.5M12 12v9"/></svg>3D reconstruction</dt>
+          <dd><a href="https://arxiv.org/abs/2406.02407">WE-GS</a> (arXiv, 2024) and <a href="https://doi.org/10.1109/TVCG.2025.3549187">Look at the Sky</a> (IEEE VR 2025, TVCG).</dd>
+        </div>
+        <div>
+          <dt><svg class="method-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H4v4m12-4h4v4M8 21H4v-4m12 4h4v-4"/><circle cx="12" cy="12" r="4"/></svg>3D understanding</dt>
+          <dd><a href="https://doi.org/10.1109/TVCG.2026.3680695" title="Taking Language Embedded 3D Gaussian Splatting into the Wild">MALE-GS</a> (IEEE VR 2026, TVCG) supports real-time open-vocabulary queries locally. This web demo offers seven preset labels.</dd>
+        </div>
+        <div>
+          <dt><svg class="method-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3v-5a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3Zm-13-7h9m-9 5h6"/></svg>3D visual question answering (VQA)</dt>
+          <dd>Landmark-GS (conditionally accepted at IEEE VR 2027). Select a fountain part to read its story.</dd>
+        </div>
+      </dl>
+    </div>
+    <p class="vr-note">We built Landmark Park for immersive, multimodal exploration on VR headsets. You can navigate with handheld controllers, highlight parts by describing them (open-vocabulary segmentation), and get answers to spoken questions about the scene (VQA), all in real time. <strong>This simplified web demo previews the full VR experience.</strong> <strong>We use lower-resolution models so scenes load quickly on the web.</strong></p>
+  </section>
+  <footer class="demo-footer"><svg class="hint-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m13 3 1.8 5.2L20 10l-5.2 1.8L13 17l-1.8-5.2L6 10l5.2-1.8ZM5 15v5m-2.5-2.5h5"/></svg>More demos coming soon.</footer>
+  <script type="module" src="./park-ui.js?v=21"></script>
+</body>
+</html>

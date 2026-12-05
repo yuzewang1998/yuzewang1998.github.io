@@ -1,0 +1,30 @@
+.atlas-tags{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;--plate-width:121px;--plate-height:42px}
+.atlas-tags.atlas-small{--plate-width:89px;--plate-height:34px}
+.atlas-lines{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.atlas-leader{stroke-linecap:round;stroke-linejoin:round;fill:none}
+.atlas-wire-under{stroke:var(--ink);stroke-width:2.6;stroke-opacity:.78}
+.atlas-wire{stroke:var(--tag-ink);stroke-width:1.25}
+.atlas-tip{fill:var(--tag-ink);stroke:var(--ink);stroke-width:1.25}
+.atlas-tag{
+  position:absolute;left:0;top:0;pointer-events:auto;width:var(--plate-width);height:var(--plate-height);
+  display:grid;align-content:center;grid-template-columns:24px minmax(0,1fr);column-gap:6px;
+  grid-template-rows:auto auto;align-items:center;padding:4px 6px;text-align:left;
+  border:1px solid var(--ink);border-radius:2px;background:#faf9f7f7;color:var(--ink);
+  cursor:pointer;touch-action:manipulation;
+}
+.atlas-tag:before{content:"";position:absolute;top:3px;bottom:3px;left:0;width:3px;background:var(--tag-ink)}
+.atlas-tag-code{
+  grid-row:1/3;align-self:stretch;display:grid;place-items:center;color:var(--muted);
+  font:650 10px/1 var(--mono,monospace);border-right:1px solid var(--line);padding-right:4px;
+}
+.atlas-tag-name{font:650 14px/1.26 var(--body,sans-serif);white-space:nowrap}
+.atlas-tag-english{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font:500 9px/1.15 var(--mono,monospace);letter-spacing:.012em}
+.atlas-tag[aria-pressed=true],.atlas-tag:hover,.atlas-tag:focus-visible{background:var(--ink);color:var(--white);border-color:var(--line)}
+.atlas-tag[aria-pressed=true] .atlas-tag-code,.atlas-tag:hover .atlas-tag-code,.atlas-tag:focus-visible .atlas-tag-code{color:var(--tag-ink);border-right-color:var(--stroke)}
+.atlas-tag[aria-pressed=true] .atlas-tag-english,.atlas-tag:hover .atlas-tag-english,.atlas-tag:focus-visible .atlas-tag-english{color:var(--line)}
+.atlas-small .atlas-tag{grid-template-columns:18px minmax(0,1fr);gap:0 3px;padding:3px}
+.atlas-small .atlas-tag-name{font-size:11px}
+.atlas-small .atlas-tag-english{font-size:8px}
+.atlas-small .atlas-tag-code{font-size:8px;padding-right:2px}
+.atlas-small .atlas-tag:before{width:2px;top:2px;bottom:2px}
+.atlas-tag:focus-visible{outline:2px solid var(--white);outline-offset:2px}
