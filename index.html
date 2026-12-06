@@ -339,9 +339,21 @@
 
   <footer>
     <p>© Yuze Wang · Last updated: <time datetime="2026-12-05">5 December 2026</time></p>
-    <div id="clustrmaps-widget">
-      <script async id="clustrmaps" src="https://clustrmaps.com/map_v2.js?d=pQlgj-atr-4jJJMpbbHZZ2pWohNtjpcXZPimllfH6ZY&amp;cl=ffffff&amp;w=a"></script>
-    </div>
+    <p id="home-visits" hidden></p>
   </footer>
+  <script async data-goatcounter="https://yuzewang1998.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+  <script>
+  (() => {
+    const counter = document.getElementById('home-visits');
+    fetch('https://yuzewang1998.goatcounter.com/counter/%2F.json', { credentials: 'omit' })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (!data || typeof data.count !== 'string' || !/^[0-9][0-9,.\s]*$/.test(data.count)) return;
+        counter.textContent = 'Visits: ' + data.count;
+        counter.hidden = false;
+      })
+      .catch(() => {});
+  })();
+  </script>
 </body>
 </html>
