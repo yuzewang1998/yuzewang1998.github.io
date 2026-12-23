@@ -23,72 +23,7 @@ function setInterpolationImage(i) {
   $("#interpolation-image-wrapper").empty().append(image);
 }
 
-function loadGifs() {
-  // 创建 BeforeAfter 实例并在 GIF 图片加载完成后开始播放
-  function createBeforeAfterWithGifs(id, gifAId, gifBId) {
-    console.log(id);
-    const exampleDOM = document.querySelector(id);
-    const gifIds = [gifAId, gifBId];
-
-    const promises = gifIds.map((id) => {
-      return new Promise((resolve, reject) => {
-        const gifDOM = document.getElementById(id);
-        const src = gifDOM.getAttribute("data-src");
-        const img = document.createElement("img");
-        img.src = src;
-        img.onload = () => {
-          resolve({
-            dom: gifDOM,
-            src: src,
-          });
-        };
-        img.onerror = reject;
-      });
-    });
-
-    Promise.all(promises).then(async (results) => {
-      const observer = new IntersectionObserver(
-        (entries, observer) => {
-          entries.forEach((entry) => {
-            const isLoaded = entry.target.dataset["loaded"];
-            if (entry.isIntersecting) {
-              entry.target.style.visibility = "visible";
-              if (isLoaded) {
-                return;
-              }
-              entry.target.dataset["loaded"] = true;
-              results.forEach((result) => {
-                // result.dom.src = result.src;
-                result.dom.setAttribute("src", result.src);
-              });
-              new BeforeAfter({ id: id });
-              // observer.unobserve(entry.target);
-            } else {
-              entry.target.style.visibility = "hidden";
-            }
-          });
-        },
-        {
-          root: null, // 使用浏览器视窗作为视窗的根
-          rootMargin: "0px",
-          threshold: 0.3, // 至少1%的元素可见时触发回调
-        }
-      );
-
-      observer.observe(exampleDOM);
-    });
-  }
-
-  Array(12)
-    .fill(null)
-    .forEach((_, index) => {
-      const id = index + 1;
-      createBeforeAfterWithGifs(`#example${id}`, `${id}-a`, `${id}-b`);
-    });
-}
-
 $(function () {
-  loadGifs();
 
   // Check for click events on the navbar burger icon
   $(".navbar-burger").click(function () {
@@ -139,7 +74,7 @@ $(function () {
   $("#interpolation-slider").on("input", function (event) {
     setInterpolationImage(this.value);
   });
-  setInterpolationImage(0);
+  if (interp_images.length && document.getElementById('interpolation-image-wrapper')) setInterpolationImage(0);
   $("#interpolation-slider").prop("max", NUM_INTERP_FRAMES - 1);
 
   bulmaSlider.attach();

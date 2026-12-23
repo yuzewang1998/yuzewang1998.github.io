@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/ov-results.css">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
@@ -47,6 +48,7 @@
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
   <script src="./static/js/script.js"></script>
+  <script defer src="./static/js/ov-results.js"></script>
 </head>
 
 <body>
@@ -307,284 +309,59 @@
 
 
 
-            <section class="section">
-              <div class="container is-max-desktop ">
-                <div class=" has-text-centered">
-                  <h2 class="title is-3">Open-Vocabulary Segmentation Results</h2>
-                  <p> <b>NOTE: Experience sync issues with the GIFs? Simply refresh the webpage to synchronize
-                      playback.</b></p>
-                  <div class="columns is-centered">
-                    <!-- Visual Effects. -->
-                    <div class="column">
-                      <div class="content">
-                        <div class="columns is-centered">
-                          <div class="column is-full-width">
-                            <div id="example1" class="bal-container-small">
-
-                              <div class="bal-after">
-                                <img id="1-a" class="gif-loader" data-src="./materials/video/comp/br.gif">
-                                <div class="bal-afterPosition afterLabel" style="z-index:1;">
-                                  Renderings
-                                </div>
-                              </div>
-
-                              <div class="bal-before" style="width:96.4968152866242%;">
-                                <div class="bal-before-inset" style="width: 512px;">
-                                  <img id="1-b" class="gif-loader" data-src="./materials/video/comp/bf.gif"
-                                    alt="GIF Loop">
-                                  <div class="bal-beforePosition beforeLabel">
-                                    Learned Language Feature
-                                  </div>
-                                </div>
-                              </div>
-
-                              <div class="bal-handle" style="left:96.4968152866242%;">
-                                <span class=" handle-left-arrow"></span>
-                                <span class="handle-right-arrow"></span>
-                              </div>
-
-                            </div>
-                            <p>Renderings</p>
-                            <div id="example2" class="bal-container-small">
-
-                              <div class="bal-after">
-                                <img id="2-a" class="gif-loader" data-src="./materials/video/comp/b1.gif">
-                                <div class="bal-afterPosition afterLabel">
-                                  OV Segmentation Result
-                                </div>
-                              </div>
-
-                              <div class="bal-before" style="width: 50%;">
-                                <div class="bal-before-inset" style="width: 512px;">
-                                  <img id="2-b" class="gif-loader" data-src="./materials/video/comp/bf.gif">
-                                  <div class="bal-beforePosition beforeLabel">
-                                    Learned Language Feature
-                                  </div>
-                                </div>
-                              </div>
-
-                              <div class="bal-handle" style="left: 50%;">
-                                <span class=" handle-left-arrow"></span>
-                                <span class="handle-right-arrow"></span>
-                              </div>
-                            </div>
-                            <p>Query: "<i>Column</i>" </p>
-                            <div id="example3" class="bal-container-small">
-
-                              <div class="bal-after">
-                                <img id="3-a" class="gif-loader" data-src="./materials/video/comp/b2.gif">
-                                <div class="bal-afterPosition afterLabel">
-                                  OV Segmentation Result
-                                </div>
-                              </div>
-
-                              <div class="bal-before" style="width: 50%;">
-                                <div class="bal-before-inset" style="width: 512px;">
-                                  <img id="3-b" class="gif-loader" data-src="./materials/video/comp/bf.gif">
-                                  <div class="bal-beforePosition beforeLabel">
-                                    Learned Language Feature
-                                  </div>
-                                </div>
-                              </div>
-
-                              <div class="bal-handle" style="left: 50%;">
-                                <span class=" handle-left-arrow"></span>
-                                <span class="handle-right-arrow"></span>
-                              </div>
-                            </div>
-                            <p>Query: "<i>Iron Cross</i>"</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-
-                    <!--/ Visual Effects. -->
-                    <div class="column">
-                      <div class="content">
-                        <div class="columns is-centered">
-                          <div class="column is-full-width">
-
-                            <div id="example5" class="bal-container-small">
-
-                              <div class="bal-after">
-                                <img id="5-a" class="gif-loader" data-src="./materials/video/comp/pr.gif">
-                                <div class="bal-afterPosition afterLabel" style="z-index:1;">
-                                  Renderings
-                                </div>
-                              </div>
-
-                              <div class="bal-before" style="width:96.4968152866242%;">
-                                <div class="bal-before-inset" style="width: 512px;">
-                                  <img id="5-b" class="gif-loader" data-src="./materials/video/comp/pf.gif"
-                                    alt="GIF Loop">
-                                  <div class="bal-beforePosition beforeLabel">
-                                    Learned Language Feature</div>
-                                </div>
-                              </div>
-
-                              <div class="bal-handle" style="left:96.4968152866242%;">
-                                <span class=" handle-left-arrow"></span>
-                                <span class="handle-right-arrow"></span>
-                              </div>
-
-                            </div>
-                            <p>Renderings</p>
-                            <div id="example6" class="bal-container-small">
-
-                              <div class="bal-after">
-                                <img id="6-a" class="gif-loader" data-src="./materials/video/comp/p1.gif">
-                                <div class="bal-afterPosition afterLabel" style="z-index:1;">
-                                  OV Segmentation Result
-                                </div>
-                              </div>
-
-                              <div class="bal-before" style="width:96.4968152866242%;">
-                                <div class="bal-before-inset" style="width: 512px;">
-                                  <img id="6-b" class="gif-loader" data-src="./materials/video/comp/pf.gif"
-                                    alt="GIF Loop">
-                                  <div class="bal-beforePosition beforeLabel">
-                                    Learned Language Feature
-                                  </div>
-                                </div>
-                              </div>
-
-                              <div class="bal-handle" style="left:96.4968152866242%;">
-                                <span class=" handle-left-arrow"></span>
-                                <span class="handle-right-arrow"></span>
-                              </div>
-
-                            </div>
-                            <p>Query:"<i>Obelisk of the Pantheon</i> "</p>
-                            <div id="example7" class="bal-container-small">
-
-                              <div class="bal-after">
-                                <img id="7-a" class="gif-loader" data-src="./materials/video/comp/p2.gif">
-                                <div class="bal-afterPosition afterLabel" style="z-index:1;">
-                                  OV Segmentation Result
-                                </div>
-                              </div>
-
-                              <div class="bal-before" style="width:96.4968152866242%;">
-                                <div class="bal-before-inset" style="width: 512px;">
-                                  <img id="7-b" class="gif-loader" data-src="./materials/video/comp/pf.gif"
-                                    alt="GIF Loop">
-                                  <div class="bal-beforePosition beforeLabel">
-                                    Learned Language Features
-                                  </div>
-                                </div>
-                              </div>
-
-                              <div class="bal-handle" style="left:96.4968152866242%;">
-                                <span class=" handle-left-arrow"></span>
-                                <span class="handle-right-arrow"></span>
-                              </div>
-
-                            </div>
-                            <p>Query:"<i>Triangular Pediment</i> "</p>
-
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Matting. -->
-                    <div class="column">
-                      <div class="columns is-centered">
-                        <div class="column content">
-                          <div id="example9" class="bal-container-small">
-
-                            <div class="bal-after">
-                              <img id="9-a" class="gif-loader" data-src="./materials/video/comp/tr.gif">
-                              <div class="bal-afterPosition afterLabel" style="z-index:1;">
-                                Renderings
-                              </div>
-                            </div>
-
-                            <div class="bal-before" style="width:96.4968152866242%;">
-                              <div class="bal-before-inset" style="width: 512px;">
-                                <img id="9-b" class="gif-loader" data-src="./materials/video/comp/tf.gif"
-                                  alt="GIF Loop">
-                                <div class="bal-beforePosition beforeLabel">
-                                  Learned Language Feature
-                                </div>
-                              </div>
-                            </div>
-
-                            <div class="bal-handle" style="left:96.4968152866242%;">
-                              <span class=" handle-left-arrow"></span>
-                              <span class="handle-right-arrow"></span>
-                            </div>
-
-                          </div>
-                          <p>Renderings</p>
-                          <div id="example10" class="bal-container-small">
-
-                            <div class="bal-after">
-                              <img id="10-a" class="gif-loader" data-src="./materials/video/comp/t1.gif">
-                              <div class="bal-afterPosition afterLabel" style="z-index:1;">
-                                OV Segmentation Result
-                              </div>
-                            </div>
-
-                            <div class="bal-before" style="width:96.4968152866242%;">
-                              <div class="bal-before-inset" style="width: 512px;">
-                                <img id="10-b" class="gif-loader" data-src="./materials/video/comp/tf.gif"
-                                  alt="GIF Loop">
-                                <div class="bal-beforePosition beforeLabel">
-                                  Learned Language Feature
-                                </div>
-                              </div>
-                            </div>
-
-                            <div class="bal-handle" style="left:96.4968152866242%;">
-                              <span class=" handle-left-arrow"></span>
-                              <span class="handle-right-arrow"></span>
-                            </div>
-
-                          </div>
-                          <p>Query: "<i>Oceanus</i>"</p>
-                          <div id="example11" class="bal-container-small">
-
-                            <div class="bal-after">
-                              <img id="11-a" class="gif-loader" data-src="./materials/video/comp/t2.gif">
-                              <div class="bal-afterPosition afterLabel" style="z-index:1;">
-                                OV Segmentation Result
-                              </div>
-                            </div>
-
-                            <div class="bal-before" style="width:96.4968152866242%;">
-                              <div class="bal-before-inset" style="width: 512px;">
-                                <img id="11-b" class="gif-loader" data-src="./materials/video/comp/tf.gif"
-                                  alt="GIF Loop">
-                                <div class="bal-beforePosition beforeLabel">
-                                  Learned Language Feature
-                                </div>
-                              </div>
-                            </div>
-
-                            <div class="bal-handle" style="left:96.4968152866242%;">
-                              <span class=" handle-left-arrow"></span>
-                              <span class="handle-right-arrow"></span>
-                            </div>
-
-                          </div>
-
-                          <p>Query: "<i>Reliefs</i>"</p>
-
-
-                        </div>
-                      </div>
-                    </div>
-
-
-
-                  </div>
-                </div>
-
-
-              </div>
-            </section>
+            <section class="section" id="ov-segmentation">
+  <div class="container is-max-desktop has-text-centered">
+    <h2 class="title is-3">Open-Vocabulary Segmentation Results</h2>
+    <p class="ov-intro">Drag the divider to compare learned language features and the open-vocabulary segmentation result for each query.</p>
+    <div class="columns is-centered ov-results">
+      <div class="column">
+        <figure class="ov-example" data-ov-example>
+          <div class="ov-labels" aria-hidden="true"><span>Learned features</span><span>Segmentation</span></div>
+          <div class="ov-compare" style="--ov-ratio: 508 / 338; --ov-split: 50%;">
+            <video class="ov-result" muted loop playsinline preload="none"
+              data-src="./materials/video/comp/b1.mp4" aria-label="Segmentation result for Column"></video>
+            <video class="ov-feature" muted loop playsinline preload="none"
+              data-src="./materials/video/comp/bf.mp4" aria-label="Learned language features for Column"></video>
+            <span class="ov-divider" aria-hidden="true"><span>◀ ▶</span></span>
+            <input class="ov-slider" type="range" min="0" max="100" value="50"
+              aria-label="Compare learned language features with segmentation for Column">
+          </div>
+          <figcaption>Query: <i>Column</i></figcaption>
+        </figure>
+      </div>
+      <div class="column">
+        <figure class="ov-example" data-ov-example>
+          <div class="ov-labels" aria-hidden="true"><span>Learned features</span><span>Segmentation</span></div>
+          <div class="ov-compare" style="--ov-ratio: 518 / 386; --ov-split: 50%;">
+            <video class="ov-result" muted loop playsinline preload="none"
+              data-src="./materials/video/comp/p1.mp4" aria-label="Segmentation result for Obelisk of the Pantheon"></video>
+            <video class="ov-feature" muted loop playsinline preload="none"
+              data-src="./materials/video/comp/pf.mp4" aria-label="Learned language features for Obelisk of the Pantheon"></video>
+            <span class="ov-divider" aria-hidden="true"><span>◀ ▶</span></span>
+            <input class="ov-slider" type="range" min="0" max="100" value="50"
+              aria-label="Compare learned language features with segmentation for Obelisk of the Pantheon">
+          </div>
+          <figcaption>Query: <i>Obelisk of the Pantheon</i></figcaption>
+        </figure>
+      </div>
+      <div class="column">
+        <figure class="ov-example" data-ov-example>
+          <div class="ov-labels" aria-hidden="true"><span>Learned features</span><span>Segmentation</span></div>
+          <div class="ov-compare" style="--ov-ratio: 510 / 340; --ov-split: 50%;">
+            <video class="ov-result" muted loop playsinline preload="none"
+              data-src="./materials/video/comp/t1.mp4" aria-label="Segmentation result for Oceanus"></video>
+            <video class="ov-feature" muted loop playsinline preload="none"
+              data-src="./materials/video/comp/tf.mp4" aria-label="Learned language features for Oceanus"></video>
+            <span class="ov-divider" aria-hidden="true"><span>◀ ▶</span></span>
+            <input class="ov-slider" type="range" min="0" max="100" value="50"
+              aria-label="Compare learned language features with segmentation for Oceanus">
+          </div>
+          <figcaption>Query: <i>Oceanus</i></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
 
             <!-- <section class="section">
   <div class="container is-max-desktop">
