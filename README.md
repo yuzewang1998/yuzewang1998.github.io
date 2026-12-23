@@ -8,7 +8,7 @@ Static website for <https://yuzewang1998.github.io/>. No build step or JavaScrip
 - `index.html`: biography, preprints, publications grouped by year, and academic services.
 - `stylesheet.css`: typography and responsive layout.
 - `images/`: portrait, publication figures, CV, and other existing assets.
-- `takinglangsplatw/` and `GOI-Hyperplane/`: existing project pages with their own styles and assets.
+- `takinglangsplatw/`: project page with its own styles and assets.
 - `.github/workflows/pages.yml`: GitHub Pages deployment workflow.
 
 ## Preview locally
